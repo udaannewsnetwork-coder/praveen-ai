@@ -9,7 +9,8 @@
     "lint": "next lint",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "db:seed": "node prisma/seed-question-bank.cjs"
+    "db:seed": "node prisma/seed-question-bank.cjs",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "next": "14.2.5",
