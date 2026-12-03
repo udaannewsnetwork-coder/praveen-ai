@@ -16,7 +16,6 @@ enum ExamCategory {
 
 model User {
   id             String   @id @default(cuid())
-  supabaseId     String   @unique
   name           String
   email          String   @unique
   targetExam     String
