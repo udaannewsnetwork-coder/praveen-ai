@@ -55,7 +55,7 @@ export default function PYQVaultPage() {
       <div className="px-4 py-8 sm:px-8">
         <div className="mb-6">
           <h1 className="font-display text-2xl font-bold">PYQ Vault</h1>
-          <p className="text-sm text-muted">10+ years of previous year questions across every exam track.</p>
+          <p className="text-sm text-muted">Practice archive preview. Items currently shown are demo questions, not verified official previous-year papers.</p>
         </div>
 
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -82,7 +82,8 @@ export default function PYQVaultPage() {
           </Select>
         </div>
 
-        <p className="mb-4 text-xs text-muted">{filtered.length} questions found</p>
+        <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">Demo data only — official PYQs will appear here only after their exam, year, paper and source are verified.</div>
+        <p className="mb-4 text-xs text-muted">{filtered.length} demo questions found</p>
 
         <div className="space-y-3">
           {filtered.map((pyq) => (
