@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { Search, Sparkles, Loader2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent } from "@/components/ui/card";
@@ -82,7 +83,7 @@ export default function PYQVaultPage() {
           </Select>
         </div>
 
-        <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">Demo data only — official PYQs will appear here only after their exam, year, paper and source are verified.</div>
+        <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-3 text-xs text-amber-200">Demo practice questions only — these are not official PYQs. For original papers and model papers, open the <Link href="/paper-library" className="font-semibold underline">Official Paper Library</Link>. Official PYQs will be added here only after exam, year, paper/set and source verification.</div>
         <p className="mb-4 text-xs text-muted">{filtered.length} demo questions found</p>
 
         <div className="space-y-3">
