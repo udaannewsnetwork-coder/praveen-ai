@@ -340,7 +340,7 @@ export function generateQuestions(subject: string, topic: string, count: number)
 // Default pool kept for any code path that still imports MOCK_QUESTIONS directly.
 export const MOCK_QUESTIONS: TestQuestion[] = generateQuestions("Physics", "Kinematics", 10);
 
-// ---- PYQ Vault: real per-subject previous-year-style questions ----
+// ---- PYQ Vault: generated demo practice items only; never label these as official PYQs ----
 const PYQ_SOURCE: { examCategory: string; subject: string; weightage: PYQItem["weightage"] }[] = [
   { examCategory: "JEE Main", subject: "Physics", weightage: "High" },
   { examCategory: "JEE Main", subject: "Chemistry", weightage: "Medium" },
@@ -384,6 +384,7 @@ function buildPYQs(): PYQItem[] {
   return items;
 }
 
+// These records are synthetic UI/demo content. They must not be imported into the verified official PYQ dataset.
 export const MOCK_PYQS: PYQItem[] = buildPYQs();
 
 export const CHAPTER_HEATMAP: ChapterHeat[] = [
