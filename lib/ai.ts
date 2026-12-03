@@ -48,7 +48,7 @@ export async function callModel(params: AIRequestParams): Promise<string> {
       // Keep provider errors in server logs; never expose raw API responses to students.
       console.error("Praveen AI tutor request failed:", err);
       const lastUserMessage = params.messages[params.messages.length - 1]?.content ?? "";
-      return `I'm having trouble reaching the AI tutor right now. Please try again in a moment.\\n\\n${mockSocraticReply(lastUserMessage, params.messages.length)}`;
+      return `I'm having trouble reaching the AI tutor right now. Please try again in a moment.\n\n${mockSocraticReply(lastUserMessage, params.messages.length)}`;
 
     }
   }
