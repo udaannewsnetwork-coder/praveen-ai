@@ -10,7 +10,8 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "node prisma/seed-question-bank.cjs",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db:setup": "prisma db push && node prisma/seed-question-bank.cjs"
   },
   "dependencies": {
     "next": "14.2.5",
