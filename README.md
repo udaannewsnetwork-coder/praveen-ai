@@ -10,7 +10,7 @@ JEE, NEET, CUET, SSC, UPSC, Banking, NDA, CDS and Airforce.
 - Framer Motion for interaction/motion
 - react-markdown + remark-math + rehype-katex for clean LaTeX rendering
 - Prisma + PostgreSQL schema (User, TestSession, PYQBank, ChatHistory, WeaknessMap)
-- Supabase auth/storage wiring points (`.env.example`)
+- Supabase email/password authentication with protected app routes (`/login`); configure the public Supabase URL and anon key in `.env` / Vercel
 - Server Actions wrapping an AI tutor call (`lib/ai.ts`) — swap the mock for a real
   OpenAI/Gemini call using the included `PRAVEEN_SYSTEM_PROMPT`
 
