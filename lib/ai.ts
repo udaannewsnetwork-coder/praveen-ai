@@ -59,6 +59,14 @@ export async function callModel(params: AIRequestParams): Promise<string> {
   return mockSocraticReply(lastUserMessage, priorTurns);
 }
 
+function paramsTargetExamPrompt(systemPrompt: string, messages: { role: "user" | "assistant"; content: string }[]): string {
+  const latest = messages[messages.length - 1]?.content ?? "";
+  const examHint = /UP Board|CBSE|ICSE|JEE|NEET|CUET|NDA|SSC|UPSC/i.exec(latest)?.[0];
+  return examHint
+    ? `${systemPrompt}\\n\\nCurrent exam context detected: ${examHint}. Keep examples and difficulty relevant to this context unless the student says otherwise.`
+    : systemPrompt;
+}
+
 async function callGemini(
   apiKey: string,
   messages: { role: "user" | "assistant"; content: string }[]
@@ -69,7 +77,7 @@ async function callGemini(
   }));
 
   const res = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
     {
       method: "POST",
       headers: {
@@ -77,7 +85,11 @@ async function callGemini(
         "x-goog-api-key": apiKey,
       },
       body: JSON.stringify({
-        system_instruction: { parts: [{ text: PRAVEEN_SYSTEM_PROMPT }] },
+        system_instruction: {
+          parts: [{
+            text: paramsTargetExamPrompt(PRAVEEN_SYSTEM_PROMPT, messages),
+          }],
+        },
         contents,
       }),
     }
