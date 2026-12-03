@@ -1,9 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { BrainCircuit, MessageSquareText, ClipboardCheck, Archive, Flame, Home, LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { createBrowserSupabaseClient } from "@supabase/auth-helpers-nextjs";
+import { usePathname } from "next/navigation";
+import { BrainCircuit, MessageSquareText, ClipboardCheck, Archive, Flame, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -16,22 +14,6 @@ const navItems = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
-
-  async function handleLogout() {
-    const supabase = createBrowserSupabaseClient();
-    await supabase.auth.signOut();
-    router.replace("/login");
-    router.refresh();
-  }
-  const router = useRouter();
-
-  async function handleLogout() {
-    const supabase = createBrowserSupabaseClient();
-    await supabase.auth.signOut();
-    router.replace("/login");
-    router.refresh();
-  }
 
   return (
     <div className="flex min-h-screen">
@@ -41,7 +23,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <BrainCircuit className="h-4 w-4 text-background" />
           </div>
           <span className="font-display text-sm font-bold">
-            PRAVEEN <span className="text-gradient">AI</span>
+            PRAVEEN <span className="text-gradient">VIDYA</span>
           </span>
         </div>
         <nav className="flex-1 space-y-1 p-3">
@@ -63,18 +45,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
         <div className="border-t border-border/60 p-4 text-xs text-muted">
-          Demo mode — data is mocked locally.
+          Open access — no account required.
         </div>
       </aside>
 
       <div className="flex min-h-screen flex-1 flex-col">
         <header className="flex h-16 items-center justify-between border-b border-border/60 bg-surface/60 px-4 backdrop-blur md:hidden">
           <span className="font-display text-sm font-bold">
-            PRAVEEN <span className="text-gradient">AI</span>
+            PRAVEEN <span className="text-gradient">VIDYA</span>
           </span>
           <nav className="flex items-center gap-3">
             {navItems.slice(1).map((item) => (
-              <Link key={item.href} href={item.href} className="text-muted hover:text-foreground">
+              <Link key={item.href} href={item.href} aria-label={item.label} className="text-muted hover:text-foreground">
                 <item.icon className="h-5 w-5" />
               </Link>
             ))}
