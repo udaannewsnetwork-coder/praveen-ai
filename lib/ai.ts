@@ -44,12 +44,12 @@ export async function callModel(params: AIRequestParams): Promise<string> {
   if (apiKey) {
     try {
       return await callGemini(apiKey, params.messages);
-    } catch (err: any) {
-      // TEMP DEBUG: surface the real error directly in the chat so it's visible
-      // on mobile without digging through Vercel logs. Remove this block once
-      // the integration is confirmed working, and let it silently fall back instead.
-      const message = err?.message ?? String(err);
-      return `⚠️ **Debug — Gemini call failed:**\n\n\`\`\`\n${message}\n\`\`\`\n\nThis is a temporary debug message so we can see the exact error. Once fixed, this will be replaced by a real AI reply.`;
+    } catch (err) {
+      // Keep provider errors in server logs; never expose raw API responses to students.
+      console.error("Praveen AI tutor request failed:", err);
+      const lastUserMessage = params.messages[params.messages.length - 1]?.content ?? "";
+      return `I'm having trouble reaching the AI tutor right now. Please try again in a moment.\\n\\n${mockSocraticReply(lastUserMessage, params.messages.length)}`;
+
     }
   }
 
