@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BrainCircuit, MessageSquareText, ClipboardCheck, Archive, Flame, Home, BookOpenCheck } from "lucide-react";
+import { BrainCircuit, MessageSquareText, ClipboardCheck, Archive, Flame, Home, BookOpenCheck, ListChecks } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -9,6 +9,7 @@ const navItems = [
   { href: "/chat", label: "AI Teacher", icon: MessageSquareText },
   { href: "/test-engine", label: "Test Engine", icon: ClipboardCheck },
   { href: "/pyq-vault", label: "PYQ Vault", icon: Archive },
+  { href: "/question-bank", label: "Solve Questions", icon: ListChecks },
   { href: "/paper-library", label: "Paper Library", icon: BookOpenCheck },
   { href: "/crunch-mode", label: "10-Day Crunch", icon: Flame },
 ];
