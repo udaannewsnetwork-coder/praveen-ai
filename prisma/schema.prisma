@@ -49,6 +49,12 @@ model TestSession {
   @@index([userId])
 }
 
+enum PYQVerificationStatus {
+  UNVERIFIED
+  VERIFIED
+  REJECTED
+}
+
 model PYQBank {
   id            String   @id @default(cuid())
   examCategory  String
@@ -60,8 +66,17 @@ model PYQBank {
   correctIndex  Int
   solution      String
   weightage     String
+  examName      String?
+  paperCode     String?
+  questionNumber Int?
+  language      String   @default("en")
+  sourceTitle   String?
+  sourceUrl     String?
+  verificationStatus PYQVerificationStatus @default(UNVERIFIED)
+  verifiedAt    DateTime?
 
   @@index([examCategory, subject, year])
+  @@index([verificationStatus, examCategory, year])
 }
 
 model ChatHistory {
