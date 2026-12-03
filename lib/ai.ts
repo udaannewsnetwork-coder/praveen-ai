@@ -63,7 +63,7 @@ function paramsTargetExamPrompt(systemPrompt: string, messages: { role: "user" |
   const latest = messages[messages.length - 1]?.content ?? "";
   const examHint = /UP Board|CBSE|ICSE|JEE|NEET|CUET|NDA|SSC|UPSC/i.exec(latest)?.[0];
   return examHint
-    ? `${systemPrompt}\\n\\nCurrent exam context detected: ${examHint}. Keep examples and difficulty relevant to this context unless the student says otherwise.`
+    ? `${systemPrompt}\n\nCurrent exam context detected: ${examHint}. Keep examples and difficulty relevant to this context unless the student says otherwise.`
     : systemPrompt;
 }
 
