@@ -48,6 +48,41 @@ model TestSession {
   @@index([userId])
 }
 
+enum QuestionSourceType {
+  OFFICIAL_PYQ
+  OFFICIAL_MODEL_PAPER
+  OFFICIAL_SAMPLE_PAPER
+  PRACTICE
+}
+
+model QuestionBankItem {
+  id                String   @id @default(cuid())
+  examName          String
+  examCategory      String
+  year              Int
+  session           String?
+  paperCode         String?
+  questionNumber    String?
+  subject           String
+  topic             String?
+  language          String   @default("en")
+  questionText      String
+  optionsJSON       Json
+  correctAnswer     String?
+  explanation       String?
+  sourceType        QuestionSourceType
+  sourceTitle       String
+  sourceUrl         String
+  verified          Boolean  @default(false)
+  verifiedAt        DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([examName, year, session, paperCode, questionNumber])
+  @@index([examName, year, subject])
+  @@index([sourceType, verified])
+}
+
 enum PYQVerificationStatus {
   UNVERIFIED
   VERIFIED
