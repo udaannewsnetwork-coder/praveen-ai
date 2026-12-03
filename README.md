@@ -14,18 +14,21 @@ JEE, NEET, CUET, SSC, UPSC, Banking, NDA, CDS and Airforce.
 - Server Actions wrapping an AI tutor call (`lib/ai.ts`) — swap the mock for a real
   OpenAI/Gemini call using the included `PRAVEEN_SYSTEM_PROMPT`
 
-## Getting started
+## Supabase setup (free-tier starting point)
 
-```bash
-npm install
-cp .env.example .env       # fill in DATABASE_URL, Supabase keys, OPENAI_API_KEY/GEMINI_API_KEY
-npx prisma generate
-npx prisma db push         # once DATABASE_URL points at a real Postgres instance
-npm run dev
-```
+1. Create or sign in to a Supabase account at https://supabase.com.
+2. Choose **New project**, select an organization, enter a project name (for example, `praveen-vidya`), set a strong database password, choose a nearby region, and create the project. Save the database password in a password manager; do not commit it.
+3. When the project is ready, open **Project Settings → API**. Copy the Project URL and the publishable/anon public key. These are the two values used by the browser auth client.
+4. In Supabase, open **Authentication → URL Configuration**. Set the Site URL to the deployed app URL (for example, `https://praveen-ai-five.vercel.app`). Add that same URL and the local development URL `http://localhost:3000` to the allowed redirect URLs.
+5. In Vercel, open the project → **Settings → Environment Variables** and add:
+   - `NEXT_PUBLIC_SUPABASE_URL` = Project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = public anon/publishable key
+   - `DATABASE_URL` = Supabase Postgres connection string (use the connection details shown by Supabase; keep it secret)
+6. Redeploy the Vercel project after saving the variables.
 
-The app runs fully interactive out of the box on **mock data** (`lib/mock-data.ts`) — no
-database or API key is required to click through every module.
+**Security:** Never share the database password, service-role key, or any secret key in chat or GitHub. The public anon/publishable key is designed for browser use, but database access must still be protected with Row Level Security policies.
+
+**Important current limitation:** The login/signup UI and middleware are an initial integration, not yet production-verified. The Prisma `User` profile is not automatically created on signup yet, and the app has not been build-tested against a newly created Supabase project. Do not treat the profile/progress persistence as complete until the next integration step and tests are done.
 
 ## Structure
 
