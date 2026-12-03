@@ -1,12 +1,12 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Search, CheckCircle2, XCircle, RotateCcw } from "lucide-react";
 
-const questions = [{
+const fallbackQuestions = [{
   id:"upmsp-2026-27-physics-151-q1a", exam:"UP Board Class 12", year:2026,
   paper:"Official Model Paper 2026–27 · Code 151 · Q1(a)", subject:"Physics",
   topic:"Electrostatics · Electric Flux", kind:"Official Model Paper",
@@ -16,8 +16,7 @@ const questions = [{
   source:"UPMSP official Class 12 Physics model paper, session 2026–27, code 151, page 1. English translation for practice.",
   url:"https://upmsp.edu.in/Downloads/ModelPaper/class12/151-Physics.pdf"
 }];
-const exams=["All exams",...Array.from(new Set(questions.map(q=>q.exam)))];
-const years=["All years",...Array.from(new Set(questions.map(q=>String(q.year))))];
+type Question = typeof fallbackQuestions[number];
 
 export default function QuestionBankPage(){
  const [exam,setExam]=useState("All exams"),[year,setYear]=useState("All years"),[subject,setSubject]=useState("All subjects"),[kind,setKind]=useState("All types"),[query,setQuery]=useState("");
@@ -37,7 +36,7 @@ export default function QuestionBankPage(){
    <select value={subject} onChange={e=>setSubject(e.target.value)} className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm">{subjects.map(x=><option key={x}>{x}</option>)}</select>
    <select value={kind} onChange={e=>setKind(e.target.value)} className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm">{kinds.map(x=><option key={x}>{x}</option>)}</select>
   </CardContent></Card>
-  <p className="mb-4 text-xs text-muted">{filtered.length} question(s) in this verified seed batch</p>
+  <p className="mb-2 text-xs text-muted">{filtered.length} question(s) available · {databaseStatus}</p>
   <div className="space-y-5">{filtered.map((q,index)=>{const done=!!submitted[q.id],selected=answers[q.id],correct=selected===q.answer;return <Card key={q.id}><CardContent className="p-5 sm:p-6">
    <div className="mb-3 flex flex-wrap gap-2"><Badge variant="electric">{q.kind}</Badge><Badge variant="outline">{q.exam}</Badge><Badge variant="outline">{q.year}</Badge><Badge variant="outline">{q.subject}</Badge></div>
    <p className="mb-1 text-xs text-muted">{q.paper} · {q.topic}</p><h2 className="mb-4 font-display text-base font-semibold">Q{index+1}. {q.text}</h2>
