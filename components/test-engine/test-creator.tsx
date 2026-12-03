@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ClipboardCheck, Clock } from "lucide-react";
+import { ClipboardCheck, Clock, Info } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
@@ -34,6 +34,8 @@ export function TestCreator({ onCreate }: { onCreate: (config: TestConfig) => vo
           <p className="text-xs text-muted">Choose subject, topic, difficulty and timer — just like NTA mocks.</p>
         </div>
       </div>
+
+      <div className="mb-5 flex gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-100"><Info className="mt-0.5 h-4 w-4 shrink-0" /><span>Practice mode: this test uses sample/demo question templates. It is not an official PYQ paper or an exam-authority model paper.</span></div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Subject">
