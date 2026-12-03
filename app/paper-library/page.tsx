@@ -155,7 +155,7 @@ export default function PaperLibraryPage() {
               <CardContent className="flex h-full flex-col p-5">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <Badge variant="outline">{source.kind}</Badge>
-                  <Badge variant="secondary">Official portal</Badge>
+                  <Badge variant="outline">Official portal</Badge>
                 </div>
                 <h2 className="font-display text-base font-semibold">{source.title}</h2>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{source.description}</p>
