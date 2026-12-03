@@ -1,7 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import Link from "next/link";
 import { Search, Sparkles, Loader2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent } from "@/components/ui/card";
@@ -47,9 +46,14 @@ export default function PYQVaultPage() {
     setActivePYQ(pyq);
     setAiExplanation(null);
     setLoading(true);
-    const explanation = await solvePYQWithAI(pyq.questionText, pyq.chapter, pyq.solution);
-    setAiExplanation(explanation);
-    setLoading(false);
+    try {
+      const explanation = await solvePYQWithAI(pyq.questionText, pyq.chapter, pyq.solution);
+      setAiExplanation(explanation);
+    } catch {
+      setAiExplanation("Sorry, this question could not be solved right now. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
