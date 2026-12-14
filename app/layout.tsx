@@ -14,6 +14,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="google-adsense-account" content="ca-pub-4369030235953423" />
         <meta name="monetag" content="420ab7c8fad406f120c3e0535f3dba09" />
+        <Script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="324140"
+          async
+          data-cfasync="false"
+          strategy="afterInteractive"
+        />
       </head>
       <body className="min-h-screen bg-background font-body antialiased">
         <Script
