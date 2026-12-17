@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "PRAVEEN VIDYA — Exam Preparation Platform",
   description:
     "Praveen Vidya: AI teacher, official paper directory, model papers and exam preparation platform for Board, JEE, NEET, CUET, SSC, UPSC, Banking & Defence exams.",
+  verification: {
+    google: "d0QEOlaMqqbpXcHmsBL9KuzRm4-Twkzo8Y0oHfjgEyU",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
